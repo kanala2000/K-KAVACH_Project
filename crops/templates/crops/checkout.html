@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-KAVACH | Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="bg-emerald-700 text-white p-5 shadow-xl">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-4">
+            <h1 class="text-3xl font-extrabold tracking-tighter italic">
+                <a href="{% url 'home' %}">K-KAVACH</a>
+            </h1>
+            <a href="{% url 'view_cart' %}" class="font-bold hover:text-emerald-200 transition flex items-center">
+                <i class="fas fa-shopping-cart mr-2"></i> Back to Cart
+            </a>
+        </div>
+    </nav>
+
+    <div class="max-w-xl mx-auto p-6 mt-16">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+            <div class="bg-emerald-600 p-8 text-center text-white">
+                <h2 class="text-4xl font-black uppercase tracking-tighter">Checkout</h2>
+                <p class="text-emerald-100 mt-2 font-medium italic">"Secure your armor of health"</p>
+            </div>
+
+            <div class="p-8">
+                <div class="bg-emerald-50 rounded-2xl p-6 mb-8 flex justify-between items-center border-2 border-dashed border-emerald-200">
+                    <div>
+                        <p class="text-xs text-emerald-600 font-bold uppercase tracking-widest">Grand Total</p>
+                        <h3 class="text-3xl font-black text-gray-900">₹{{ total_price }}</h3>
+                    </div>
+                    <i class="fas fa-wallet text-4xl text-emerald-300"></i>
+                </div>
+
+                <form method="POST" class="space-y-6">
+                    {% csrf_token %}
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-2 ml-1">Delivery Address</label>
+                        <textarea 
+                            name="address" 
+                            required 
+                            placeholder="Street, Landmark, City, Pincode..."
+                            class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 text-gray-700 focus:border-emerald-500 focus:outline-none transition-all h-32"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 uppercase tracking-widest mb-2 ml-1">Phone Number</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-4 flex items-center text-gray-400 font-bold">+91</span>
+                            <input 
+                                type="text" 
+                                name="phone" 
+                                required 
+                                maxlength="10"
+                                placeholder="9876543210"
+                                class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl p-4 pl-14 text-gray-700 focus:border-emerald-500 focus:outline-none transition-all font-bold">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gray-900 text-white text-center py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-xl active:scale-95 flex items-center justify-center text-lg">
+                        Confirm Order & Pay <i class="fas fa-arrow-right ml-3"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="bg-gray-50 p-6 text-center border-t border-gray-100">
+                <p class="text-xs text-gray-400 font-bold uppercase tracking-tighter">
+                    <i class="fas fa-lock mr-2 text-emerald-600"></i> Secure Checkout Guaranteed
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
