@@ -1,158 +1,87 @@
+{% extends 'crops/base.html' %}
 {% load cart_tags %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-KAVACH | Farm Fresh Millets</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body class="bg-gray-50 font-sans">
 
-    <nav class="bg-emerald-700 text-white p-5 shadow-xl sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto flex justify-between items-center px-4">
-            <h1 class="text-3xl font-extrabold tracking-tighter italic uppercase">
-                <a href="{% url 'home' %}">K-KAVACH</a>
-            </h1>
-            
-            <div class="flex items-center space-x-4 md:space-x-8">
-                <div class="hidden md:flex space-x-6 items-center font-semibold text-sm">
-                    {% if user.is_authenticated %}
-                        <span class="text-emerald-200 text-xs">Welcome, <span class="text-white font-bold text-sm">{{ user.username }}</span></span>
-                        <a href="{% url 'my_orders' %}" class="hover:text-emerald-200 transition flex items-center">
-                            <i class="fas fa-list-alt mr-1"></i> My Orders
-                        </a>
-                        <a href="{% url 'logout' %}" class="hover:text-emerald-200 transition flex items-center text-red-200">
-                            <i class="fas fa-sign-out-alt mr-1"></i> Logout
-                        </a>
-                        <a href="{% url 'profile' %}" class="hover:text-emerald-200 transition-colors uppercase">My Profile</a>
-                    {% else %}
-                        <a href="{% url 'login' %}" class="hover:text-emerald-200 transition">Login</a>
-                        <a href="{% url 'signup' %}" class="bg-emerald-800 px-4 py-2 rounded-lg hover:bg-emerald-900 transition shadow-md">Sign Up</a>
-                    {% endif %}
-                </div>
+{% block title %}K-KAVACH | Farm Fresh Millets{% endblock %}
 
-                <a href="{% url 'view_cart' %}" class="bg-white text-emerald-700 px-6 py-2 rounded-full hover:bg-emerald-100 shadow-md flex items-center transition-all font-bold border-2 border-emerald-50">
-                    <i class="fas fa-shopping-cart mr-2"></i> Cart 
-                    <span id="cart-count" class="ml-2 bg-emerald-700 text-white text-xs px-2 py-0.5 rounded-full">
-                        {{ request.session.cart|length|default:0 }}
-                    </span>
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <section class="bg-white py-12 px-4 border-b">
+{% block content %}
+    <section class="bg-white py-8 md:py-16 px-4 border-b">
         <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-5xl md:text-6xl font-black text-gray-900 mb-4 uppercase tracking-tight italic">Armor of Health</h2>
-            <p class="text-xl text-emerald-600 font-medium italic mb-10">"Directly from our farm to your kitchen"</p>
+            <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-2 uppercase tracking-tight italic">Armor of Health</h2>
+            <p class="text-lg text-emerald-600 font-medium italic mb-8 md:mb-10">"Directly from our farm to your kitchen"</p>
             
-            <form action="{% url 'home' %}" method="GET" class="relative max-w-lg mx-auto mb-8">
-                <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search for Millets (e.g. Foxtail)..." 
-                       class="w-full bg-gray-100 border-2 border-gray-200 rounded-2xl py-4 px-6 pl-12 focus:outline-none focus:border-emerald-500 transition-all font-medium">
-                <i class="fas fa-search absolute left-4 top-5 text-gray-400"></i>
-                <button type="submit" class="absolute right-3 top-2 bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold text-sm">Search</button>
+            <form action="{% url 'home' %}" method="GET" class="relative max-w-lg mx-auto mb-8 px-2">
+                <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search Millets..." 
+                       class="w-full bg-gray-100 border-2 border-gray-200 rounded-2xl py-3 md:py-4 px-6 pl-12 focus:outline-none focus:border-emerald-500 transition-all font-medium text-sm md:text-base">
+                <i class="fas fa-search absolute left-6 top-4 md:top-5 text-gray-400"></i>
+                <button type="submit" class="absolute right-5 top-1.5 md:top-2 bg-emerald-700 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl font-bold text-xs">Search</button>
             </form>
 
-            <div class="flex flex-wrap justify-center gap-3">
-                <a href="{% url 'home' %}" class="px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest transition-all shadow-md {% if not current_category %}bg-emerald-700 text-white{% else %}bg-gray-100 text-gray-500 hover:bg-emerald-50{% endif %}">
-                    All Collection
+            <div class="flex overflow-x-auto space-x-2 pb-4 no-scrollbar justify-start md:justify-center px-2">
+                <a href="{% url 'home' %}" class="whitespace-nowrap px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest transition-all shadow-md {% if not current_category %}bg-emerald-700 text-white{% else %}bg-gray-100 text-gray-500 hover:bg-emerald-50{% endif %}">
+                    All
                 </a>
-                <a href="{% url 'home' %}?category=Millets" class="px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest transition-all shadow-md {% if current_category == 'Millets' %}bg-emerald-700 text-white{% else %}bg-gray-100 text-gray-500 hover:bg-emerald-50{% endif %}">
-                    Millets
+                {% for cat in "Millets Cereals Flours"|split:" " %}
+                <a href="{% url 'home' %}?category={{ cat }}" class="whitespace-nowrap px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest transition-all shadow-md {% if current_category == cat %}bg-emerald-700 text-white{% else %}bg-gray-100 text-gray-500 hover:bg-emerald-50{% endif %}">
+                    {{ cat }}
                 </a>
-                <a href="{% url 'home' %}?category=Cereals" class="px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest transition-all shadow-md {% if current_category == 'Cereals' %}bg-emerald-700 text-white{% else %}bg-gray-100 text-gray-500 hover:bg-emerald-50{% endif %}">
-                    Cereals
-                </a>
-                <a href="{% url 'home' %}?category=Flours" class="px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-widest transition-all shadow-md {% if current_category == 'Flours' %}bg-emerald-700 text-white{% else %}bg-gray-100 text-gray-500 hover:bg-emerald-50{% endif %}">
-                    Flours
-                </a>
+                {% endfor %}
             </div>
         </div>
     </section>
 
-    <div class="max-w-7xl mx-auto p-6 mt-10">
+    <div class="max-w-7xl mx-auto p-4 md:p-6 mt-6 md:mt-10">
         <div class="flex items-center justify-between mb-8 border-l-8 border-emerald-600 pl-4">
-            <h2 class="text-3xl font-black text-gray-800 uppercase italic tracking-tighter">
+            <h2 class="text-2xl md:text-3xl font-black text-gray-800 uppercase italic tracking-tighter">
                 {% if current_category %}{{ current_category }}{% else %}Our Harvest{% endif %}
             </h2>
-            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest italic">Freshly Packed</span>
         </div>
         
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-10">
             {% for crop in crops %}
-            <div class="group bg-white rounded-[2.5rem] shadow-md hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-300 transform hover:-translate-y-2">
-                
-                <div class="h-64 bg-gray-50 flex flex-col items-center justify-center relative overflow-hidden border-b">
+            <div class="group bg-white rounded-[2rem] shadow-md hover:shadow-2xl border border-gray-100 overflow-hidden transition-all duration-300">
+                <div class="h-56 md:h-64 bg-gray-50 flex flex-col items-center justify-center relative overflow-hidden">
                     {% if crop.image %}
-                        <img src="{{ crop.image.url }}" alt="{{ crop.name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <img src="{{ crop.image.url }}" alt="{{ crop.name }}" class="w-full h-full object-cover">
                     {% else %}
                         <i class="fas fa-seedling text-6xl text-emerald-100"></i>
                     {% endif %}
                     
                     {% if crop.available_stock <= 0 %}
                     <div class="absolute inset-0 bg-gray-900/60 flex items-center justify-center backdrop-blur-[2px]">
-                        <span class="bg-white text-red-600 font-black px-6 py-2 rounded-full shadow-2xl tracking-tighter uppercase italic transform -rotate-12 border-4 border-red-50">Out of Stock</span>
+                        <span class="bg-white text-red-600 font-black px-6 py-2 rounded-full shadow-2xl tracking-tighter uppercase italic border-4 border-red-50">Out of Stock</span>
                     </div>
                     {% endif %}
-
-                    <div class="absolute top-4 left-4">
-                        <span class="bg-emerald-600/80 text-white text-[8px] font-black px-3 py-1 rounded-full uppercase tracking-widest backdrop-blur-sm">
-                            {{ crop.category }}
-                        </span>
-                    </div>
                 </div>
 
-                <div class="p-8">
-                    <p class="text-emerald-600 text-[10px] font-black mb-1 uppercase tracking-[0.2em]">{{ crop.get_unit_display }}</p>
-                    <h3 class="text-2xl font-black text-gray-900 mb-2 capitalize italic tracking-tighter leading-tight">{{ crop.name }}</h3>
-                    
+                <div class="p-6">
+                    <p class="text-emerald-600 text-[10px] font-black mb-1 uppercase tracking-widest">{{ crop.category }}</p>
+                    <h3 class="text-xl font-black text-gray-900 mb-2 capitalize italic tracking-tighter">{{ crop.name }}</h3>
                     <div class="flex items-baseline mb-6">
-                        <span class="text-3xl font-black text-gray-900">₹{{ crop.price_per_unit }}</span>
-                        <span class="ml-1 text-gray-400 text-[10px] font-bold uppercase tracking-widest">/ {{ crop.unit }}</span>
+                        <span class="text-2xl font-black text-gray-900">₹{{ crop.price_per_unit }}</span>
+                        <span class="ml-1 text-gray-400 text-[10px] font-bold">/ {{ crop.unit }}</span>
                     </div>
 
-                    <div class="cart-logic-container" data-crop-id="{{ crop.id }}">
+                    <div class="cart-logic-container">
                         {% if crop.available_stock > 0 %}
                             <button onclick="updateCart('{{ crop.id }}', 1)" 
                                     id="add-btn-{{ crop.id }}"
-                                    class="w-full bg-gray-900 text-white text-center py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-emerald-600 transition-all shadow-lg active:scale-95">
+                                    class="w-full bg-gray-900 text-white text-center py-4 rounded-2xl font-black uppercase tracking-widest active:scale-95 shadow-lg">
                                 Add To Cart
                             </button>
-
-                            <div id="controls-{{ crop.id }}" class="hidden flex items-center justify-between bg-emerald-50 rounded-2xl p-1.5 border-2 border-emerald-500 shadow-inner">
-                                <button onclick="updateCart('{{ crop.id }}', 'minus')" class="bg-white text-gray-700 hover:bg-red-500 hover:text-white w-11 h-11 flex items-center justify-center rounded-xl transition-all shadow-md">
-                                    <i class="fas fa-minus"></i>
-                                </button>
-                                <span id="qty-{{ crop.id }}" class="text-2xl font-black text-emerald-800 px-4">0</span>
-                                <button onclick="updateCart('{{ crop.id }}', 'plus')" class="bg-white text-gray-700 hover:bg-emerald-600 hover:text-white w-11 h-11 flex items-center justify-center rounded-xl transition-all shadow-md">
-                                    <i class="fas fa-plus"></i>
-                                </button>
+                            <div id="controls-{{ crop.id }}" class="hidden flex items-center justify-between bg-emerald-50 rounded-2xl p-1.5 border-2 border-emerald-500">
+                                <button onclick="updateCart('{{ crop.id }}', 'minus')" class="bg-white w-10 h-10 flex items-center justify-center rounded-xl shadow-md"><i class="fas fa-minus"></i></button>
+                                <span id="qty-{{ crop.id }}" class="text-xl font-black text-emerald-800">0</span>
+                                <button onclick="updateCart('{{ crop.id }}', 'plus')" class="bg-white w-10 h-10 flex items-center justify-center rounded-xl shadow-md"><i class="fas fa-plus"></i></button>
                             </div>
                         {% else %}
-                            <button class="w-full bg-gray-200 text-gray-400 py-4 rounded-2xl font-black uppercase tracking-widest cursor-not-allowed border-2 border-gray-100" disabled>
-                                Sold Out
-                            </button>
+                            <button class="w-full bg-gray-200 text-gray-400 py-4 rounded-2xl font-black uppercase tracking-widest cursor-not-allowed" disabled>Sold Out</button>
                         {% endif %}
                     </div>
                 </div>
             </div>
-            {% empty %}
-                <div class="col-span-full text-center py-20 bg-white rounded-[3rem] border-4 border-dashed border-gray-100">
-                    <i class="fas fa-search text-5xl text-gray-200 mb-4"></i>
-                    <p class="text-gray-400 font-black uppercase tracking-widest italic">No Millets found in this category, bro!</p>
-                    <a href="{% url 'home' %}" class="inline-block mt-4 text-emerald-600 font-bold hover:underline">Clear Filters</a>
-                </div>
             {% endfor %}
         </div>
     </div>
-
-    <footer class="bg-gray-900 text-gray-500 py-16 text-center mt-20 border-t-8 border-emerald-800">
-        <div class="text-4xl font-black text-white mb-4 italic tracking-tighter uppercase">K-KAVACH</div>
-        <p class="mb-4 italic font-medium">"From our farm to your family"</p>
-        <p class="text-[10px] uppercase tracking-[0.4em] font-bold">© 2026 K-KAVACH Agri-Tech. All Rights Reserved.</p>
-    </footer>
 
     <script>
         function updateCart(cropId, action) {
@@ -187,5 +116,4 @@
             .catch(error => console.error('Error:', error));
         }
     </script>
-</body>
-</html>
+{% endblock %}

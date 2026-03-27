@@ -130,3 +130,12 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'admirer2k00@gmail.com' # Nee Gmail id ikkada ivvu
 EMAIL_HOST_PASSWORD = 'acdn ypka lsif qvkt' # Gmail App Password ikkada ivvu
+
+# Login avvakunda checkout/profile ki velthe ikkadiki pampali
+LOGIN_URL = 'login' 
+
+# Login ayyaka ekkadiki vellali? (Home page ki)
+LOGIN_REDIRECT_URL = 'home'
+
+# Logout ayyaka ekkadiki vellali?
+LOGOUT_REDIRECT_URL = 'home'
